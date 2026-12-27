@@ -1,0 +1,22 @@
+services:
+  persist-core:
+    build: .
+    container_name: persist-core
+
+    ports:
+      - "8000:8000"
+
+    environment:
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+      DATABASE_PATH: /app/data/persist.db
+
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./app:/app/app
+      - persist-data:/app/data
+
+    restart: unless-stopped
+
+volumes:
+  persist-data:
